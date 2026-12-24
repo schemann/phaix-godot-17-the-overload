@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://steps/step_01_the_warning/overload.gd" id="1_overload"]
+[ext_resource type="AudioStream" path="res://sounds/overload_warning.ogg" id="2_WarningSound"]
+
+
+[node name="Overload" type="Node3D"]
+script = ExtResource("1_overload")
+
+[node name="WarningSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_WarningSound")
+bus = &"SFX"

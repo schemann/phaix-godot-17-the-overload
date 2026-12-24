@@ -1,0 +1,89 @@
+[gd_scene load_steps=10 format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_amber"]
+albedo_color = Color(0.92, 0.45, 0.06, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_white"]
+albedo_color = Color(0.93, 0.93, 0.9, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cross"]
+albedo_color = Color(0.1, 0.62, 0.28, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = SubResource("StandardMaterial3D_amber")
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.1
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = SubResource("StandardMaterial3D_white")
+top_radius = 0.0365
+bottom_radius = 0.0365
+height = 0.05
+radial_segments = 24
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = SubResource("StandardMaterial3D_cross")
+size = Vector3(0.03, 0.009, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = SubResource("StandardMaterial3D_cross")
+size = Vector3(0.009, 0.03, 0.004)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = SubResource("StandardMaterial3D_amber")
+top_radius = 0.024
+bottom_radius = 0.036
+height = 0.016
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+material = SubResource("StandardMaterial3D_white")
+top_radius = 0.026
+bottom_radius = 0.026
+height = 0.026
+radial_segments = 24
+rings = 1
+
+
+[node name="Vitamins" type="Node3D"]
+
+[node name="Bottle" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Bottle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_1")
+
+[node name="Label" type="MeshInstance3D" parent="Bottle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_2")
+
+[node name="CrossBar" type="MeshInstance3D" parent="Bottle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.0368)
+gi_mode = 0
+mesh = SubResource("BoxMesh_3")
+
+[node name="CrossPost" type="MeshInstance3D" parent="Bottle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.0368)
+gi_mode = 0
+mesh = SubResource("BoxMesh_4")
+
+[node name="Shoulder" type="MeshInstance3D" parent="Bottle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.108, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Cap" type="MeshInstance3D" parent="Bottle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.129, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_6")

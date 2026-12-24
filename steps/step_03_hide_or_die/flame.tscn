@@ -1,0 +1,107 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://steps/step_03_hide_or_die/flame.gd" id="1_flame"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brass"]
+albedo_color = Color(0.72, 0.55, 0.25, 1)
+roughness = 0.35
+metallic = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_steel"]
+albedo_color = Color(0.6, 0.62, 0.66, 1)
+roughness = 0.4
+metallic = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = SubResource("StandardMaterial3D_brass")
+size = Vector3(0.036, 0.05, 0.014)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = SubResource("StandardMaterial3D_steel")
+size = Vector3(0.02, 0.014, 0.012)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = SubResource("StandardMaterial3D_steel")
+top_radius = 0.005
+bottom_radius = 0.005
+height = 0.008
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = SubResource("StandardMaterial3D_brass")
+size = Vector3(0.014, 0.034, 0.014)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire"]
+shading_mode = 0
+albedo_color = Color(1, 0.62, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_core"]
+shading_mode = 0
+albedo_color = Color(1, 0.92, 0.6, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_5"]
+material = SubResource("StandardMaterial3D_fire")
+radius = 0.009
+height = 0.018
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_6"]
+material = SubResource("StandardMaterial3D_core")
+radius = 0.005
+height = 0.01
+radial_segments = 12
+rings = 6
+
+
+[node name="Flame" type="OmniLight3D"]
+visible = false
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 0.6
+light_volumetric_fog_energy = 0.15
+light_cull_mask = 4294967291
+shadow_enabled = true
+shadow_caster_mask = 4294967291
+omni_range = 4.0
+omni_attenuation = 1.6
+script = ExtResource("1_flame")
+
+[node name="Hand" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, 0)
+
+[node name="Case" type="MeshInstance3D" parent="Hand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("BoxMesh_1")
+
+[node name="Chimney" type="MeshInstance3D" parent="Hand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 0.057, 0)
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("BoxMesh_2")
+
+[node name="Wheel" type="MeshInstance3D" parent="Hand"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.009, 0.06, 0)
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("CylinderMesh_3")
+
+[node name="Lid" type="MeshInstance3D" parent="Hand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 0.067, 0)
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("BoxMesh_4")
+
+[node name="Fire" type="MeshInstance3D" parent="Hand"]
+transform = Transform3D(1, 0, 0, 0, 2.2, 0, 0, 0, 1, 0.006, 0.078, 0)
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("SphereMesh_5")
+
+[node name="Core" type="MeshInstance3D" parent="Hand"]
+transform = Transform3D(1, 0, 0, 0, 1.8, 0, 0, 0, 1, 0.006, 0.072, -0.004)
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("SphereMesh_6")

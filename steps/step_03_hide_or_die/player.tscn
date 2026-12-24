@@ -1,0 +1,97 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://steps/step_03_hide_or_die/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://steps/step_03_hide_or_die/character.tscn" id="2_character"]
+[ext_resource type="AudioStream" path="res://sounds/key_pickup.ogg" id="3_pickup"]
+[ext_resource type="Script" path="res://steps/step_03_hide_or_die/footsteps.gd" id="4_steps_script"]
+[ext_resource type="AudioStreamRandomizer" path="res://steps/step_03_hide_or_die/footsteps.tres" id="5_steps"]
+[ext_resource type="Script" path="res://steps/step_03_hide_or_die/camera_feel.gd" id="6_camera"]
+[ext_resource type="Script" path="res://steps/step_03_hide_or_die/health.gd" id="7_health"]
+[ext_resource type="Script" path="res://steps/step_03_hide_or_die/hider.gd" id="8_hider"]
+[ext_resource type="Script" path="res://steps/step_03_hide_or_die/lodger.gd" id="9_lodger"]
+[ext_resource type="Script" path="res://steps/step_03_hide_or_die/inventory.gd" id="10_inventory"]
+[ext_resource type="Script" path="res://steps/step_03_hide_or_die/searcher.gd" id="11_searcher"]
+[ext_resource type="Script" path="res://steps/step_03_hide_or_die/beam.gd" id="12_beam"]
+[ext_resource type="Script" path="res://steps/step_03_hide_or_die/hands.gd" id="13_hands"]
+[ext_resource type="PackedScene" path="res://steps/step_03_hide_or_die/flame.tscn" id="14_flame"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Body" parent="." instance=ExtResource("2_character")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" node_paths=PackedStringArray("footsteps")]
+cull_mask = 1048571
+current = true
+script = ExtResource("6_camera")
+footsteps = NodePath("../../Footsteps")
+
+[node name="Beam" type="SpotLight3D" parent="Head/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.12, 0)
+visible = false
+light_color = Color(1, 0.96, 0.85, 1)
+light_energy = 4.0
+light_cull_mask = 4294967291
+shadow_caster_mask = 4294967291
+shadow_enabled = true
+spot_range = 16.0
+spot_attenuation = 0.7
+spot_angle = 25.0
+script = ExtResource("12_beam")
+
+[node name="Flame" parent="Head/Camera3D" instance=ExtResource("14_flame")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, -0.21, -0.42)
+
+[node name="Grip" type="Marker3D" parent="Head/Camera3D"]
+transform = Transform3D(-0.29, 0, 0, 0, 0.29, 0, 0, 0, -0.29, 0.295, -0.19, -0.75)
+
+[node name="KeyPickup" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_pickup")
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+stream = ExtResource("5_steps")
+volume_db = -2.0
+unit_size = 2.0
+max_distance = 20.0
+max_polyphony = 2
+bus = &"SFX"
+script = ExtResource("4_steps_script")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("7_health")
+
+[node name="Hider" type="Node" parent="."]
+script = ExtResource("8_hider")
+
+[node name="View" type="Camera3D" parent="Hider"]
+cull_mask = 1048571
+
+[node name="Lodger" type="Timer" parent="Hider"]
+wait_time = 6.0
+one_shot = true
+script = ExtResource("9_lodger")
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("10_inventory")
+
+[node name="Searcher" type="Node" parent="."]
+script = ExtResource("11_searcher")
+
+[node name="Hands" type="Node" parent="."]
+script = ExtResource("13_hands")

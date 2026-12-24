@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brass"]
+albedo_color = Color(0.72, 0.55, 0.25, 1)
+roughness = 0.35
+metallic = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_steel"]
+albedo_color = Color(0.6, 0.62, 0.66, 1)
+roughness = 0.4
+metallic = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = SubResource("StandardMaterial3D_brass")
+size = Vector3(0.036, 0.05, 0.014)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+material = SubResource("StandardMaterial3D_steel")
+size = Vector3(0.02, 0.014, 0.012)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = SubResource("StandardMaterial3D_steel")
+top_radius = 0.005
+bottom_radius = 0.005
+height = 0.008
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = SubResource("StandardMaterial3D_brass")
+size = Vector3(0.014, 0.034, 0.014)
+
+
+[node name="Lighter" type="Node3D"]
+
+[node name="Case" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+gi_mode = 0
+mesh = SubResource("BoxMesh_1")
+
+[node name="Chimney" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 0.057, 0)
+gi_mode = 0
+mesh = SubResource("BoxMesh_2")
+
+[node name="Wheel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.009, 0.06, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_3")
+
+[node name="Lid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 0.067, 0)
+gi_mode = 0
+mesh = SubResource("BoxMesh_4")

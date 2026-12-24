@@ -1,0 +1,137 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://steps/step_00_start/hook.gd" id="1_hook"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brass"]
+albedo_color = Color(0.78, 0.6, 0.25, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1.6, 1.8, 1.8)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = SubResource("StandardMaterial3D_brass")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.03
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chalk"]
+albedo_color = Color(0.93, 0.91, 0.82, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+material = SubResource("StandardMaterial3D_chalk")
+size = Vector3(0.96, 0.02, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = SubResource("StandardMaterial3D_chalk")
+size = Vector3(0.02, 0.57, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = SubResource("StandardMaterial3D_chalk")
+size = Vector3(0.56, 0.02, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = SubResource("StandardMaterial3D_chalk")
+size = Vector3(0.02, 0.87, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+material = SubResource("StandardMaterial3D_chalk")
+size = Vector3(0.71, 0.02, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+material = SubResource("StandardMaterial3D_chalk")
+size = Vector3(0.02, 0.67, 0.004)
+
+[sub_resource type="TorusMesh" id="TorusMesh_9"]
+material = SubResource("StandardMaterial3D_chalk")
+inner_radius = 0.335
+outer_radius = 0.355
+rings = 64
+ring_segments = 4
+
+
+[node name="Hook" type="Area3D"]
+script = ExtResource("1_hook")
+collision_layer = 0
+collision_mask = 2
+
+[node name="Reach" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.65, -0.9)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Peg" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.015)
+mesh = SubResource("CylinderMesh_2")
+
+[node name="View" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.025)
+
+[node name="Outlines" type="Node3D" parent="."]
+
+[node name="Wide" type="Node3D" parent="Outlines"]
+visible = false
+
+[node name="Top" type="MeshInstance3D" parent="Outlines/Wide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.295, -0.002)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Bottom" type="MeshInstance3D" parent="Outlines/Wide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.295, -0.002)
+mesh = SubResource("BoxMesh_3")
+
+[node name="Left" type="MeshInstance3D" parent="Outlines/Wide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47, 0, -0.002)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Right" type="MeshInstance3D" parent="Outlines/Wide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47, 0, -0.002)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Tall" type="Node3D" parent="Outlines"]
+visible = false
+
+[node name="Top" type="MeshInstance3D" parent="Outlines/Tall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.445, -0.002)
+mesh = SubResource("BoxMesh_5")
+
+[node name="Bottom" type="MeshInstance3D" parent="Outlines/Tall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.445, -0.002)
+mesh = SubResource("BoxMesh_5")
+
+[node name="Left" type="MeshInstance3D" parent="Outlines/Tall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27, 0, -0.002)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Right" type="MeshInstance3D" parent="Outlines/Tall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, 0, -0.002)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Square" type="Node3D" parent="Outlines"]
+visible = false
+
+[node name="Top" type="MeshInstance3D" parent="Outlines/Square"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.345, -0.002)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Bottom" type="MeshInstance3D" parent="Outlines/Square"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.345, -0.002)
+mesh = SubResource("BoxMesh_7")
+
+[node name="Left" type="MeshInstance3D" parent="Outlines/Square"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.345, 0, -0.002)
+mesh = SubResource("BoxMesh_8")
+
+[node name="Right" type="MeshInstance3D" parent="Outlines/Square"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 0, -0.002)
+mesh = SubResource("BoxMesh_8")
+
+[node name="Round" type="Node3D" parent="Outlines"]
+visible = false
+
+[node name="Ring" type="MeshInstance3D" parent="Outlines/Round"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 0.1, 0, 0, 0, -0.002)
+mesh = SubResource("TorusMesh_9")

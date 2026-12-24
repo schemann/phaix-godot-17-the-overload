@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rim"]
+albedo_color = Color(0.764, 0.593, 0.094, 1)
+metallic = 0.7
+roughness = 0.28
+emission_enabled = true
+emission = Color(0.764, 0.546, 0.078, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_face"]
+albedo_color = Color(0.980, 0.760, 0.120, 1)
+metallic = 0.7
+roughness = 0.28
+emission_enabled = true
+emission = Color(0.980, 0.700, 0.100, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = SubResource("StandardMaterial3D_rim")
+top_radius = 0.042
+bottom_radius = 0.042
+height = 0.008
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = SubResource("StandardMaterial3D_face")
+top_radius = 0.033
+bottom_radius = 0.033
+height = 0.0088
+radial_segments = 24
+rings = 1
+
+
+[node name="Coin" type="Node3D"]
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_1")
+
+[node name="Face" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0044, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_2")

@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://steps/step_00_start/painting.gd" id="1_painting"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frame"]
+albedo_color = Color(0.36, 0.22, 0.12, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_navy"]
+albedo_color = Color(0.1, 0.14, 0.32, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_white"]
+albedo_color = Color(0.92, 0.92, 0.88, 1)
+roughness = 0.8
+
+[sub_resource type="TorusMesh" id="TorusMesh_1"]
+material = SubResource("StandardMaterial3D_frame")
+inner_radius = 0.275
+outer_radius = 0.325
+rings = 48
+ring_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = SubResource("StandardMaterial3D_navy")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.01
+radial_segments = 48
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = SubResource("StandardMaterial3D_white")
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.004
+radial_segments = 48
+rings = 1
+
+
+[node name="RoundPainting" type="Node3D"]
+script = ExtResource("1_painting")
+shape = 3
+
+[node name="Frame" type="Node3D" parent="."]
+
+[node name="Ring" type="MeshInstance3D" parent="Frame"]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+gi_mode = 0
+mesh = SubResource("TorusMesh_1")
+
+[node name="Canvas" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.005)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_2")
+
+[node name="Circle" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.012)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_3")

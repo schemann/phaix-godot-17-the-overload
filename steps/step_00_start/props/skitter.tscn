@@ -1,0 +1,339 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://steps/step_00_start/skitter.gd" id="1_skitter"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_black"]
+albedo_color = Color(0.035, 0.035, 0.04, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye"]
+shading_mode = 0
+albedo_color = Color(1, 0.22, 0.12, 1)
+emission_enabled = true
+emission = Color(1, 0.22, 0.12, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fang"]
+albedo_color = Color(0.85, 0.82, 0.7, 1)
+roughness = 0.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+material = SubResource("StandardMaterial3D_black")
+radius = 0.036
+height = 0.072
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+material = SubResource("StandardMaterial3D_black")
+radius = 0.03
+height = 0.06
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+material = SubResource("StandardMaterial3D_eye")
+radius = 0.0075
+height = 0.015
+radial_segments = 20
+rings = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = SubResource("StandardMaterial3D_fang")
+top_radius = 0.0005
+bottom_radius = 0.0045
+height = 0.016
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = SubResource("StandardMaterial3D_black")
+top_radius = 0.0056
+bottom_radius = 0.0056
+height = 0.08602
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+material = SubResource("StandardMaterial3D_black")
+top_radius = 0.0014
+bottom_radius = 0.0044
+height = 0.143
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_7"]
+material = SubResource("StandardMaterial3D_black")
+radius = 0.0066
+height = 0.0132
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_8"]
+material = SubResource("StandardMaterial3D_black")
+radius = 0.0074
+height = 0.0148
+radial_segments = 20
+rings = 10
+
+
+[node name="Skitter" type="Node3D"]
+script = ExtResource("1_skitter")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Abdomen" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 0.85, 0, 0, 0, 1.3, 0, 0.05, 0.05)
+gi_mode = 0
+mesh = SubResource("SphereMesh_1")
+
+[node name="Head" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1.13, 0, 0.045, -0.018)
+gi_mode = 0
+mesh = SubResource("SphereMesh_2")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0105, 0.054, -0.0475)
+gi_mode = 0
+mesh = SubResource("SphereMesh_3")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0105, 0.054, -0.0475)
+gi_mode = 0
+mesh = SubResource("SphereMesh_3")
+
+[node name="FangLeft" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, -0.96593, 0.25882, 0, -0.25882, -0.96593, -0.008, 0.03, -0.05)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_4")
+
+[node name="FangRight" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, -0.96593, 0.25882, 0, -0.25882, -0.96593, 0.008, 0.03, -0.05)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_4")
+
+[node name="Legs" type="Node3D" parent="."]
+
+[node name="LegLeft0" type="Node3D" parent="Legs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02054, 0.045, -0.04)
+
+[node name="Femur" type="MeshInstance3D" parent="Legs/LegLeft0"]
+transform = Transform3D(0, -0.37361, -0.92758, 0.48001, 0.81373, -0.32776, 0.87726, -0.44525, 0.17934, -0.01607, 0.035, -0.01915)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Tibia" type="MeshInstance3D" parent="Legs/LegLeft0"]
+transform = Transform3D(0, -0.38207, -0.92413, 0.49271, -0.80418, 0.33247, -0.87019, -0.45533, 0.18825, -0.05946, 0.0125, -0.07086)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_6")
+
+[node name="HipJoint" type="MeshInstance3D" parent="Legs/LegLeft0"]
+gi_mode = 0
+mesh = SubResource("SphereMesh_7")
+
+[node name="KneeJoint" type="MeshInstance3D" parent="Legs/LegLeft0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03214, 0.07, -0.0383)
+gi_mode = 0
+mesh = SubResource("SphereMesh_8")
+
+[node name="Knee" type="Node3D" parent="Legs/LegLeft0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03214, 0.07, -0.0383)
+
+[node name="Foot" type="Node3D" parent="Legs/LegLeft0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08678, -0.045, -0.10342)
+
+[node name="LegLeft1" type="Node3D" parent="Legs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02642, 0.045, -0.025)
+
+[node name="Femur" type="MeshInstance3D" parent="Legs/LegLeft1"]
+transform = Transform3D(0, -0.55279, -0.83332, 0.21554, 0.81373, -0.5398, 0.9765, -0.17961, 0.11915, -0.02378, 0.035, -0.00773)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Tibia" type="MeshInstance3D" parent="Legs/LegLeft1"]
+transform = Transform3D(0, -0.5653, -0.82489, 0.22267, -0.80418, 0.55111, -0.97489, -0.18368, 0.12587, -0.08797, 0.0125, -0.02858)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_6")
+
+[node name="HipJoint" type="MeshInstance3D" parent="Legs/LegLeft1"]
+gi_mode = 0
+mesh = SubResource("SphereMesh_7")
+
+[node name="KneeJoint" type="MeshInstance3D" parent="Legs/LegLeft1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04755, 0.07, -0.01545)
+gi_mode = 0
+mesh = SubResource("SphereMesh_8")
+
+[node name="Knee" type="Node3D" parent="Legs/LegLeft1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04755, 0.07, -0.01545)
+
+[node name="Foot" type="Node3D" parent="Legs/LegLeft1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12839, -0.045, -0.04172)
+
+[node name="LegLeft2" type="Node3D" parent="Legs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02624, 0.045, -0.01)
+
+[node name="Femur" type="MeshInstance3D" parent="Legs/LegLeft2"]
+transform = Transform3D(0, -0.55279, -0.83332, -0.21554, 0.81373, -0.5398, 0.9765, 0.17961, -0.11915, -0.02378, 0.035, 0.00773)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Tibia" type="MeshInstance3D" parent="Legs/LegLeft2"]
+transform = Transform3D(0, -0.5653, -0.82489, -0.22267, -0.80418, 0.55111, -0.97489, 0.18368, -0.12587, -0.08797, 0.0125, 0.02858)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_6")
+
+[node name="HipJoint" type="MeshInstance3D" parent="Legs/LegLeft2"]
+gi_mode = 0
+mesh = SubResource("SphereMesh_7")
+
+[node name="KneeJoint" type="MeshInstance3D" parent="Legs/LegLeft2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04755, 0.07, 0.01545)
+gi_mode = 0
+mesh = SubResource("SphereMesh_8")
+
+[node name="Knee" type="Node3D" parent="Legs/LegLeft2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04755, 0.07, 0.01545)
+
+[node name="Foot" type="Node3D" parent="Legs/LegLeft2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12839, -0.045, 0.04172)
+
+[node name="LegLeft3" type="Node3D" parent="Legs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01984, 0.045, 0.005)
+
+[node name="Femur" type="MeshInstance3D" parent="Legs/LegLeft3"]
+transform = Transform3D(0, -0.37361, -0.92758, -0.48001, 0.81373, -0.32776, 0.87726, 0.44525, -0.17934, -0.01607, 0.035, 0.01915)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Tibia" type="MeshInstance3D" parent="Legs/LegLeft3"]
+transform = Transform3D(0, -0.38207, -0.92413, -0.49271, -0.80418, 0.33247, -0.87019, 0.45533, -0.18825, -0.05946, 0.0125, 0.07086)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_6")
+
+[node name="HipJoint" type="MeshInstance3D" parent="Legs/LegLeft3"]
+gi_mode = 0
+mesh = SubResource("SphereMesh_7")
+
+[node name="KneeJoint" type="MeshInstance3D" parent="Legs/LegLeft3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03214, 0.07, 0.0383)
+gi_mode = 0
+mesh = SubResource("SphereMesh_8")
+
+[node name="Knee" type="Node3D" parent="Legs/LegLeft3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03214, 0.07, 0.0383)
+
+[node name="Foot" type="Node3D" parent="Legs/LegLeft3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08678, -0.045, 0.10342)
+
+[node name="LegRight0" type="Node3D" parent="Legs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02054, 0.045, -0.04)
+
+[node name="Femur" type="MeshInstance3D" parent="Legs/LegRight0"]
+transform = Transform3D(0, 0.37361, -0.92758, 0.48001, 0.81373, 0.32776, 0.87726, -0.44525, -0.17934, 0.01607, 0.035, -0.01915)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Tibia" type="MeshInstance3D" parent="Legs/LegRight0"]
+transform = Transform3D(0, 0.38207, -0.92413, 0.49271, -0.80418, -0.33247, -0.87019, -0.45533, -0.18825, 0.05946, 0.0125, -0.07086)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_6")
+
+[node name="HipJoint" type="MeshInstance3D" parent="Legs/LegRight0"]
+gi_mode = 0
+mesh = SubResource("SphereMesh_7")
+
+[node name="KneeJoint" type="MeshInstance3D" parent="Legs/LegRight0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03214, 0.07, -0.0383)
+gi_mode = 0
+mesh = SubResource("SphereMesh_8")
+
+[node name="Knee" type="Node3D" parent="Legs/LegRight0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03214, 0.07, -0.0383)
+
+[node name="Foot" type="Node3D" parent="Legs/LegRight0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08678, -0.045, -0.10342)
+
+[node name="LegRight1" type="Node3D" parent="Legs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02642, 0.045, -0.025)
+
+[node name="Femur" type="MeshInstance3D" parent="Legs/LegRight1"]
+transform = Transform3D(0, 0.55279, -0.83332, 0.21554, 0.81373, 0.5398, 0.9765, -0.17961, -0.11915, 0.02378, 0.035, -0.00773)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Tibia" type="MeshInstance3D" parent="Legs/LegRight1"]
+transform = Transform3D(0, 0.5653, -0.82489, 0.22267, -0.80418, -0.55111, -0.97489, -0.18368, -0.12587, 0.08797, 0.0125, -0.02858)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_6")
+
+[node name="HipJoint" type="MeshInstance3D" parent="Legs/LegRight1"]
+gi_mode = 0
+mesh = SubResource("SphereMesh_7")
+
+[node name="KneeJoint" type="MeshInstance3D" parent="Legs/LegRight1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04755, 0.07, -0.01545)
+gi_mode = 0
+mesh = SubResource("SphereMesh_8")
+
+[node name="Knee" type="Node3D" parent="Legs/LegRight1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04755, 0.07, -0.01545)
+
+[node name="Foot" type="Node3D" parent="Legs/LegRight1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12839, -0.045, -0.04172)
+
+[node name="LegRight2" type="Node3D" parent="Legs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02624, 0.045, -0.01)
+
+[node name="Femur" type="MeshInstance3D" parent="Legs/LegRight2"]
+transform = Transform3D(0, 0.55279, -0.83332, -0.21554, 0.81373, 0.5398, 0.9765, 0.17961, 0.11915, 0.02378, 0.035, 0.00773)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Tibia" type="MeshInstance3D" parent="Legs/LegRight2"]
+transform = Transform3D(0, 0.5653, -0.82489, -0.22267, -0.80418, -0.55111, -0.97489, 0.18368, 0.12587, 0.08797, 0.0125, 0.02858)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_6")
+
+[node name="HipJoint" type="MeshInstance3D" parent="Legs/LegRight2"]
+gi_mode = 0
+mesh = SubResource("SphereMesh_7")
+
+[node name="KneeJoint" type="MeshInstance3D" parent="Legs/LegRight2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04755, 0.07, 0.01545)
+gi_mode = 0
+mesh = SubResource("SphereMesh_8")
+
+[node name="Knee" type="Node3D" parent="Legs/LegRight2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04755, 0.07, 0.01545)
+
+[node name="Foot" type="Node3D" parent="Legs/LegRight2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12839, -0.045, 0.04172)
+
+[node name="LegRight3" type="Node3D" parent="Legs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01984, 0.045, 0.005)
+
+[node name="Femur" type="MeshInstance3D" parent="Legs/LegRight3"]
+transform = Transform3D(0, 0.37361, -0.92758, -0.48001, 0.81373, 0.32776, 0.87726, 0.44525, 0.17934, 0.01607, 0.035, 0.01915)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Tibia" type="MeshInstance3D" parent="Legs/LegRight3"]
+transform = Transform3D(0, 0.38207, -0.92413, -0.49271, -0.80418, -0.33247, -0.87019, 0.45533, 0.18825, 0.05946, 0.0125, 0.07086)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_6")
+
+[node name="HipJoint" type="MeshInstance3D" parent="Legs/LegRight3"]
+gi_mode = 0
+mesh = SubResource("SphereMesh_7")
+
+[node name="KneeJoint" type="MeshInstance3D" parent="Legs/LegRight3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03214, 0.07, 0.0383)
+gi_mode = 0
+mesh = SubResource("SphereMesh_8")
+
+[node name="Knee" type="Node3D" parent="Legs/LegRight3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03214, 0.07, 0.0383)
+
+[node name="Foot" type="Node3D" parent="Legs/LegRight3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08678, -0.045, 0.10342)

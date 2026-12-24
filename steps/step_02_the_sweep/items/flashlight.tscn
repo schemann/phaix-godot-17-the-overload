@@ -1,0 +1,103 @@
+[gd_scene load_steps=11 format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blue"]
+albedo_color = Color(0.12, 0.33, 0.72, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rubber"]
+albedo_color = Color(0.04, 0.04, 0.05, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_silver"]
+albedo_color = Color(0.82, 0.84, 0.88, 1)
+metallic = 0.5
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lens"]
+albedo_color = Color(1, 0.96, 0.75, 1)
+emission_enabled = true
+emission = Color(1, 0.95, 0.7, 1)
+emission_energy_multiplier = 0.7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = SubResource("StandardMaterial3D_blue")
+top_radius = 0.0205
+bottom_radius = 0.0205
+height = 0.12
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = SubResource("StandardMaterial3D_rubber")
+top_radius = 0.0213
+bottom_radius = 0.0213
+height = 0.004
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = SubResource("StandardMaterial3D_silver")
+top_radius = 0.0218
+bottom_radius = 0.0218
+height = 0.0105
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+material = SubResource("StandardMaterial3D_silver")
+top_radius = 0.0265
+bottom_radius = 0.0205
+height = 0.055
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+material = SubResource("StandardMaterial3D_lens")
+top_radius = 0.0235
+bottom_radius = 0.0235
+height = 0.005
+radial_segments = 24
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = SubResource("StandardMaterial3D_rubber")
+size = Vector3(0.014, 0.006, 0.012)
+
+
+[node name="Flashlight" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, 1, 0, 0, 0, 0, -1, -0.045, 0.0265, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_1")
+
+[node name="GripA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, 1, 0, 0, 0, 0, -1, -0.07, 0.0265, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_2")
+
+[node name="GripB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, 1, 0, 0, 0, 0, -1, -0.082, 0.0265, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_2")
+
+[node name="TailCap" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, 1, 0, 0, 0, 0, -1, -0.11, 0.0265, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_3")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, 1, 0, 0, 0, 0, -1, 0.0425, 0.0265, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_4")
+
+[node name="Lens" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, 1, 0, 0, 0, 0, -1, 0.0725, 0.0265, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_5")
+
+[node name="Switch" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0.049, 0)
+gi_mode = 0
+mesh = SubResource("BoxMesh_6")

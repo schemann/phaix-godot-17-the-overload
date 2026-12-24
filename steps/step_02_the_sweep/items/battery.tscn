@@ -1,0 +1,80 @@
+[gd_scene load_steps=10 format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cell"]
+albedo_color = Color(0.06, 0.06, 0.07, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_copper"]
+albedo_color = Color(0.82, 0.45, 0.18, 1)
+metallic = 0.45
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_silver"]
+albedo_color = Color(0.82, 0.84, 0.88, 1)
+metallic = 0.4
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plus"]
+albedo_color = Color(0.95, 0.95, 0.92, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+material = SubResource("StandardMaterial3D_cell")
+top_radius = 0.0171
+bottom_radius = 0.0171
+height = 0.05
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+material = SubResource("StandardMaterial3D_copper")
+top_radius = 0.0173
+bottom_radius = 0.0173
+height = 0.016
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+material = SubResource("StandardMaterial3D_silver")
+top_radius = 0.0065
+bottom_radius = 0.0065
+height = 0.005
+radial_segments = 24
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = SubResource("StandardMaterial3D_plus")
+size = Vector3(0.012, 0.003, 0.002)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+material = SubResource("StandardMaterial3D_plus")
+size = Vector3(0.003, 0.012, 0.002)
+
+
+[node name="Battery" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_1")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.042, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_2")
+
+[node name="Nub" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0525, 0)
+gi_mode = 0
+mesh = SubResource("CylinderMesh_3")
+
+[node name="PlusBar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022, -0.0174)
+gi_mode = 0
+mesh = SubResource("BoxMesh_4")
+
+[node name="PlusPost" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.022, -0.0174)
+gi_mode = 0
+mesh = SubResource("BoxMesh_5")
